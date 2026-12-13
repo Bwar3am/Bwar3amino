@@ -1,3 +1,8 @@
+from io import BytesIO
+from tempfile import TemporaryDirectory
+
+from PIL import Image
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
@@ -39,3 +44,13 @@ class AccountTests(TestCase):
         self.assertEqual(self.client.get(reverse("signup")).status_code, 200)
         self.client.post(reverse("signup"), {"username": "third", "password1": self.password, "password2": self.password})
         self.assertTrue(User.objects.filter(username="third").exists())
+
+    def test_picture_alone_can_be_changed(self):
+        self.client.force_login(self.user)
+        buffer = BytesIO()
+        Image.new("RGB", (8, 8)).save(buffer, "PNG")
+        picture = SimpleUploadedFile("me.png", buffer.getvalue(), "image/png")
+        with TemporaryDirectory() as folder, self.settings(MEDIA_ROOT=folder):
+            self.client.post(reverse("updateprofile"), {"profile_image": picture})
+        self.user.userinfo.refresh_from_db()
+        self.assertIn("me", self.user.userinfo.profile_image.name)

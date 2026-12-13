@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none" stroke="#000" stroke-width="1.5">
+  <path d="M0 40H70L100 70V130M0 56H62L84 78V130M320 40H250L220 10V0M220 320V280L190 250H150M0 200H40L70 230V320M70 0V40M170 0V60L200 90H320M186 0V54L206 74H320M320 200H270L240 170V130H200M0 280H30L50 300V320M50 0V20L30 40M120 320V290L150 260M250 320V250L280 220H320M140 190H90L60 160H0"/>
+  <rect x="110" y="140" width="70" height="40" rx="3"/>
+  <path d="M120 140V128M135 140V128M150 140V128M165 140V128M120 180V192M135 180V192M150 180V192M165 180V192"/>
+  <rect x="232" y="108" width="16" height="22"/><rect x="88" y="130" width="8" height="14"/>
+  <g stroke-width="2"><circle cx="100" cy="148" r="4"/><circle cx="140" cy="190" r="4"/><circle cx="200" cy="130" r="4"/><circle cx="150" cy="250" r="4"/><circle cx="30" cy="40" r="4"/><circle cx="150" cy="260" r="4"/><circle cx="290" cy="150" r="7"/><circle cx="290" cy="150" r="2"/></g>
+</svg>

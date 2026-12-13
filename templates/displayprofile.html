@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card mx-auto max-w-md space-y-3">
-  {% if user.userinfo.profile_image %}<img src="{{ user.userinfo.profile_image.url }}" alt="" class="size-24 rounded-full object-cover">{% endif %}
+<div class="card mx-auto max-w-md space-y-3 text-center">
+  {% if user.userinfo.profile_image %}<img src="{{ user.userinfo.profile_image.url }}" alt="" class="mx-auto size-28 rounded-full border-2 border-copper object-cover">{% endif %}
   <h1 class="text-2xl font-bold">{{ user.username }}</h1>
   <p class="text-copper">{{ user.userinfo.job }}</p>
   <p dir="auto">{{ user.userinfo.bio|default_if_none:"" }}</p>
-  <p class="flex flex-wrap gap-4">
-    <a href="{% url 'updateprofile' %}" class="btn">Edit profile</a>
-    <a href="{% url 'change_password' %}" class="self-center underline">Change password</a>
-  </p>
-  <form action="{% url 'logout' %}" method="post">
-    {% csrf_token %}
-    <button type="submit" class="cursor-pointer underline">Log out</button>
-  </form>
+  <div class="grid gap-3 pt-2">
+    <a href="{% url 'updateprofile' %}" class="btn">Edit profile and picture</a>
+    <a href="{% url 'change_password' %}" class="btn-outline">Change password</a>
+    <form action="{% url 'logout' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger w-full">Log out</button>
+    </form>
+  </div>
 </div>
 {% endblock %}
