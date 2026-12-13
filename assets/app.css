@@ -1,0 +1,36 @@
+@import "tailwindcss" source(none);
+@source "../templates";
+
+@theme inline {
+  --color-board: var(--board);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-mask: var(--mask);
+  --color-copper: var(--copper);
+  --font-sans: "IBM Plex Sans", Vazirmatn, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root { color-scheme: light dark; --board: #f3f7f5; --panel: #ffffff; --ink: #14241f; --mute: #566a63; --mask: #0f5c4d; --copper: #a85b1f; }
+@media (prefers-color-scheme: dark) {
+  :root { --board: #0c1a17; --panel: #122521; --ink: #e4eeea; --mute: #9db2ab; --mask: #5cc2a7; --copper: #e3a064; }
+}
+
+@layer base {
+  a { text-underline-offset: 3px; }
+  a:hover { color: var(--copper); }
+  :focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+  input:not([type=hidden], [type=file]), textarea, select {
+    @apply mt-1 block w-full rounded-md border border-mute/40 bg-board px-3 py-2;
+  }
+}
+
+@layer components {
+  .btn { @apply inline-block cursor-pointer rounded-md bg-mask px-4 py-2 font-semibold text-board hover:opacity-90 hover:text-board; }
+  .card { @apply rounded-lg border border-mute/20 bg-panel p-5; }
+  .trace { @apply relative h-px bg-copper; }
+  .trace::before, .trace::after { content: ""; @apply absolute -top-1 size-2 rounded-full border border-copper bg-board; }
+  .trace::before { left: 0; }
+  .trace::after { right: 0; }
+}

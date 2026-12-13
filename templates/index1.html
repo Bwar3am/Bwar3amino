@@ -1,124 +1,42 @@
-{% extends 'base.html' %}
-{% load static %}
-<!DOCTYPE html>
-
-{% comment %} <html lang="en">
-<head>
-    <link rel="stylesheet" href="{%static 'css/index1.css'%}">
-    <link rel="icon" type="image/x-icon" href="{%static 'icon3.jfif' %}">
-    <link rel="stylesheet" href= "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> 
-    <meta charset="UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bwar3am</title>
-</head>
-<body>
-   
-    <div class="heder">
-        <h1>Bwar3am blog</h1>
-    </div>
-    
-    <div class="navbar">
-        <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-        <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a>
-    </div> {% endcomment %}
-  
-
-    {% block content %}
-    <div class="row">
-        <div class="side">
-            <a href="{% url "about" %}"><h2>About Author</h2></a>
-            <div class="fakeimg" >
-                <img src="{%static 'pics/Bwar3am.jpg'%} " alt="amoobarsam">
-            </div> 
-            <p>Barsam is an electrical engineering student and loves python and he is currently working and interesting into ML and Network</p>
-            
-            
-            
-            {% comment %} <div class="fakeimg" style="height:60px;">Image</div><br>
-            <div class="fakeimg" style="height:60px;">Image</div><br>
-            <div class="fakeimg" style="height:60px;">Image</div>  {% endcomment %}
-    </div>
-
-        <div class="main">
-            <h2>Recent Blogs</h2>
-            {% for blogs in page_obj  %}
-            {% comment %} <a href="{% url "content" blogs.pk %}"><h1>Recent Blogs</h1></a> {% endcomment %}
-            
-            <br>
-            
-            <a  id="indextitle"   href="{% url "content" blogs.pk %}"><h2>{{blogs.title}}</h2></a>
-            <h5>{{blogs.time_created}} {{blogs.date}}</h5>
-            <h5>views: {{blogs.view_count}}</h5>
-            <div class="gallery">
-                <img src="{{blogs.imageURL}}" alt="the barsam">
-            </div>
-           
-            <div class="bodyy">
-                <h5>{{blogs.body}}</h5>
-            </div>
-            {% endfor %}
-        </div>
-
-        <div class="rightside">
-
-            {% if mvp %}
-            <div class="mvp">
-                <h2>The most viewed posts</h2>
-                <br>
-                <a  id="indextitle"   href="{% url "content" mvp.pk %}"><h3>{{mvp.title}}</h3></a>
-                <h5>{{mvp.time_created}} {{mvp.date}}</h5>
-                <div class="gallery" id="rightcolumn">
-                    <img src="{{mvp.imageURL}}" alt="the barsam">
-                </div>
-            </div>
-            
-                
-            <div class="fvp">  
-                <h2 id="also">Also Read: </h2>
-                <a  id="indextitle"   href="{% url "content" fvp.pk %}"><h3>{{fvp.title}}</h3></a>
-                <h5>{{fvp.time_created}} {{fvp.date}}</h5>
-                <div class="gallery" id="rightcolumn">
-                    <img src="{{fvp.imageURL}}" alt="the barsam">
-                </div>
-            </div> 
-            
-            
-            {% endif %}
-            
-            <div class="count">
-                <br>
-                <h3>Some key info about site: </h3>
-                <h4>Total posts: {{count}}  </h4>
-                <h4>Total views of the post: {{total_views}} </h4>
-                <h4>Total Authors (admin) : {{totalauthors}} </h4>
-            </div>
-
-                
-                {% comment %} <div class="gallery">
-                    <img src="{{mvp.imageURL}}" alt="the barsam">
-                </div> {% endcomment %}
-                {% comment %} <div class="fakeimg" style="height:200px;">Image</div> {% endcomment %}
-                
-                
-        </div> 
-    </div>
+{% extends "base.html" %}
+{% block content %}
+<div class="grid gap-8 lg:grid-cols-[1fr_18rem]">
+  <section class="min-w-0 space-y-6">
+    <h1 class="text-3xl font-bold">Recent posts</h1>
+    {% for post in page_obj %}
+      <article class="card">
+        {% if post.image and post.image.name != "pics/placeholder.png" %}
+          <img src="{{ post.imageURL }}" alt="" class="mb-4 aspect-video w-full rounded-md object-cover">
+        {% endif %}
+        <h2 class="text-2xl font-bold" dir="auto"><a href="{% url 'content' post.pk %}">{{ post.title }}</a></h2>
+        <p class="text-sm text-mute">{{ post.date }}, {{ post.view_count }} view{{ post.view_count|pluralize }}</p>
+        <p class="mt-2 break-words" dir="auto">{{ post.body|truncatewords:40 }}</p>
+      </article>
+    {% empty %}
+      <p class="card">No posts yet.</p>
+    {% endfor %}
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="flex justify-between">
+        <span>{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Newer</a>{% endif %}</span>
+        <span class="text-mute">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        <span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Older</a>{% endif %}</span>
+      </nav>
+    {% endif %}
+  </section>
+  <aside class="space-y-6">
+    {% if mvp %}
+      <div class="card">
+        <h2 class="font-bold text-copper">Most viewed</h2>
+        <a href="{% url 'content' mvp.pk %}" dir="auto">{{ mvp.title }}</a>
+        <h2 class="mt-4 font-bold text-copper">Also read</h2>
+        <a href="{% url 'content' fvp.pk %}" dir="auto">{{ fvp.title }}</a>
+      </div>
+    {% endif %}
+    <dl class="card grid grid-cols-[1fr_auto] gap-1">
+      <dt>Posts</dt><dd>{{ count }}</dd>
+      <dt>Views</dt><dd>{{ total_views }}</dd>
+      <dt>Authors</dt><dd>{{ totalauthors }}</dd>
+    </dl>
+  </aside>
 </div>
-    {% endblock content %}
-
-    {% comment %} <div class="footer">
-        <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-        <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a>
-        <p>&copy; 2024 Bwar3am</p>
-    </div>  {% endcomment %}
-
-</body>
-</html>
+{% endblock %}

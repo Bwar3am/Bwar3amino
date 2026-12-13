@@ -23,3 +23,12 @@ https://barsam.pythonanywhere.com/
 
 
 
+
+## Styles
+
+The built CSS is committed. After changing classes in templates:
+
+```
+npx @tailwindcss/cli@4 -i assets/app.css -o static/css/app.css --minify
+```
+(needs Node.js, after `npm install tailwindcss@4 @tailwindcss/cli@4`)
