@@ -1,0 +1,5 @@
+{% if post.has_cover %}
+  <img src="{{ post.imageURL }}" alt="" class="{{ shape }} w-full object-cover">
+{% else %}
+  <div class="cover {{ shape }}" aria-hidden="true">{{ post.title|default:"B"|slice:":1"|upper }}</div>
+{% endif %}

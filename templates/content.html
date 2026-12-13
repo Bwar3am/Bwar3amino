@@ -1,13 +1,31 @@
 {% extends "base.html" %}
 {% block title %}{{ info.title }} | Bwar3amino{% endblock %}
 {% block content %}
-<article class="mx-auto max-w-2xl">
-  <h1 class="break-words text-2xl font-bold leading-tight sm:text-4xl" dir="auto">{{ info.title }}</h1>
-  <p class="mt-2 text-sm text-mute">{{ info.date }} at {{ info.time_created|time:"H:i" }}, {{ info.view_count }} view{{ info.view_count|pluralize }}</p>
-  {% if info.image and info.image.name != "pics/placeholder.png" %}
-    <img src="{{ info.imageURL }}" alt="" class="my-6 w-full rounded-lg">
-  {% endif %}
-  {% if info.description %}<p class="my-4 text-lg text-mute" dir="auto">{{ info.description }}</p>{% endif %}
-  <div class="space-y-4 break-words" dir="auto">{{ info.body|linebreaks }}</div>
+<article class="card mx-auto max-w-3xl sm:p-10">
+  <a href="{% url 'home' %}" class="text-sm text-mute underline">All posts</a>
+  <h1 class="mt-4 break-words text-3xl font-bold leading-tight sm:text-4xl" dir="auto">{{ info.title }}</h1>
+  {% if info.description %}<p class="mt-3 text-lg text-mute" dir="auto">{{ info.description }}</p>{% endif %}
+  <div class="my-6 flex items-center gap-3 border-y border-mute/20 py-3">
+    {% if info.author.userinfo.profile_image %}<img src="{{ info.author.userinfo.profile_image.url }}" alt="" class="size-10 rounded-full object-cover">{% endif %}
+    <div>
+      {% include "_meta.html" with post=info %}
+      <p class="text-sm text-mute">{{ info.view_count }} view{{ info.view_count|pluralize }}</p>
+    </div>
+  </div>
+  {% if info.has_cover %}<img src="{{ info.imageURL }}" alt="" class="mb-8 max-h-[28rem] w-full rounded-lg object-cover">{% endif %}
+  <div class="space-y-5 break-words text-lg leading-8" dir="auto">{{ info.body|linebreaks }}</div>
 </article>
+{% if more %}
+  <section class="mx-auto mt-10 max-w-3xl">
+    <h2 class="mb-4 text-xl font-bold">Keep reading</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      {% for post in more %}
+        <a href="{% url 'content' post.pk %}" class="post-card">
+          {% include "_cover.html" with shape="aspect-video" %}
+          <p class="break-words p-3 font-semibold" dir="auto">{{ post.title }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
 {% endblock %}

@@ -43,6 +43,14 @@ class blog(models.Model):
         return self.title or f'post {self.pk}'
 
     @property
+    def has_cover(self):
+        return bool(self.image) and self.image.name != "pics/placeholder.png"
+
+    @property
+    def reading_time(self):
+        return max(1, round(len(self.body.split()) / 200))
+
+    @property
     def imageURL(self):
             try:
                 url = self.image.url

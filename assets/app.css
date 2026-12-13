@@ -49,13 +49,18 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.12;
   background: linear-gradient(115deg, #ff2d55, #ffcc00, #00e676, #00b8ff, #a855f7, #ff2d55);
   background-size: 300% 300%;
   mask: url("../pics/circuit.svg") repeat;
   animation: rgb 14s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) { body::before { opacity: 0.4; } }
+@media (prefers-color-scheme: dark) { body::before { opacity: 0.22; } }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 @keyframes rgb { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+
+@layer components {
+  .post-card { @apply min-w-0 overflow-hidden rounded-xl border border-mute/20 bg-panel transition-colors hover:border-copper; }
+  .cover { @apply flex items-center justify-center bg-[#0f3d34] font-mono text-5xl text-[#e3a064]; background-image: linear-gradient(#0f3d34cc, #0f3d34cc), url("../pics/circuit.svg"); background-size: auto, 160px; }
+}
