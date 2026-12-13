@@ -31,8 +31,9 @@
   .btn-outline { @apply border-mask text-mask hover:bg-mask/10; }
   .btn-danger { @apply border-red-500 text-red-600 hover:bg-red-500/10 hover:text-red-600 dark:text-red-400; }
   .btn { @apply text-center; }
+  .btn, .btn-outline, .btn-danger { @apply min-h-11; }
   .btn { @apply inline-block cursor-pointer rounded-md bg-mask px-4 py-2 font-semibold text-board hover:opacity-90 hover:text-board; }
-  .card { @apply rounded-lg border border-mute/20 bg-panel p-5; }
+  .card { @apply w-full min-w-0 rounded-lg border border-mute/20 bg-panel p-4 sm:p-5; }
   .trace { @apply relative h-px bg-copper; }
   .trace::before, .trace::after { content: ""; @apply absolute -top-1 size-2 rounded-full border border-copper bg-board; }
   .trace::before { left: 0; }

@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="grid gap-8 lg:grid-cols-[1fr_18rem]">
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
   <section class="min-w-0 space-y-6">
-    <h1 class="text-3xl font-bold">Recent posts</h1>
+    <h1 class="text-2xl font-bold sm:text-3xl">Recent posts</h1>
     {% for post in page_obj %}
       <article class="card">
         {% if post.image and post.image.name != "pics/placeholder.png" %}
           <img src="{{ post.imageURL }}" alt="" class="mb-4 aspect-video w-full rounded-md object-cover">
         {% endif %}
-        <h2 class="text-2xl font-bold" dir="auto"><a href="{% url 'content' post.pk %}">{{ post.title }}</a></h2>
+        <h2 class="break-words text-xl font-bold sm:text-2xl" dir="auto"><a href="{% url 'content' post.pk %}">{{ post.title }}</a></h2>
         <p class="text-sm text-mute">{{ post.date }}, {{ post.view_count }} view{{ post.view_count|pluralize }}</p>
         <p class="mt-2 break-words" dir="auto">{{ post.body|truncatewords:40 }}</p>
       </article>
@@ -23,7 +23,7 @@
       </nav>
     {% endif %}
   </section>
-  <aside class="space-y-6">
+  <aside class="grid content-start gap-6 md:grid-cols-2 lg:grid-cols-1">
     {% if mvp %}
       <div class="card">
         <h2 class="font-bold text-copper">Most viewed</h2>
