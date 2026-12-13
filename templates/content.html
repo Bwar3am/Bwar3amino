@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load blog_extras %}
 {% block title %}{{ info.title }} | Bwar3amino{% endblock %}
 {% block content %}
 <article class="card mx-auto max-w-3xl sm:p-10">
   <a href="{% url 'home' %}" class="text-sm text-mute underline">All posts</a>
+  {% if user.is_staff %}<a href="{% url 'edit_post' info.pk %}" class="ml-4 text-sm underline">Edit</a>{% endif %}
   <h1 class="mt-4 break-words text-3xl font-bold leading-tight sm:text-4xl" dir="auto">{{ info.title }}</h1>
   {% if info.description %}<p class="mt-3 text-lg text-mute" dir="auto">{{ info.description }}</p>{% endif %}
   <div class="my-6 flex items-center gap-3 border-y border-mute/20 py-3">
@@ -13,8 +15,28 @@
     </div>
   </div>
   {% if info.has_cover %}<img src="{{ info.imageURL }}" alt="" class="mb-8 max-h-[28rem] w-full rounded-lg object-cover">{% endif %}
-  <div class="space-y-5 break-words text-lg leading-8" dir="auto">{{ info.body|linebreaks }}</div>
+  <div class="prose-post break-words text-lg leading-8" dir="auto">{{ info.body|markdown }}</div>
 </article>
+<section class="card mx-auto mt-6 max-w-3xl space-y-4" id="comments">
+  <h2 class="text-xl font-bold">Comments</h2>
+  {% for comment in comments %}
+    <div class="border-b border-mute/20 pb-3">
+      <p class="font-semibold">{{ comment.name }} <span class="text-sm font-normal text-mute">{{ comment.created_on|date:"M j, Y" }}</span></p>
+      <p class="break-words" dir="auto">{{ comment.body|linebreaksbr }}</p>
+    </div>
+  {% empty %}
+    <p class="text-mute">No comments yet.</p>
+  {% endfor %}
+  <form method="post" action="#comments" class="space-y-3">
+    {% csrf_token %}
+    <div class="text-sm text-copper">{{ form.errors }}</div>
+    {{ form.website }}
+    {% for field in form.visible_fields %}
+      <div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>
+    {% endfor %}
+    <button type="submit" class="btn">Send comment</button>
+  </form>
+</section>
 {% if more %}
   <section class="mx-auto mt-10 max-w-3xl">
     <h2 class="mb-4 text-xl font-bold">Keep reading</h2>

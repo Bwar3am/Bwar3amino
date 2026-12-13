@@ -64,3 +64,19 @@ body::before {
   .post-card { @apply min-w-0 overflow-hidden rounded-xl border border-mute/20 bg-panel transition-colors hover:border-copper; }
   .cover { @apply flex items-center justify-center bg-[#0f3d34] font-mono text-5xl text-[#e3a064]; background-image: linear-gradient(#0f3d34cc, #0f3d34cc), url("../pics/circuit.svg"); background-size: auto, 160px; }
 }
+
+@layer components {
+  .prose-post > * + * { @apply mt-5; }
+  .prose-post h1, .prose-post h2 { @apply mt-8 text-2xl font-bold; }
+  .prose-post h3 { @apply mt-6 text-xl font-bold; }
+  .prose-post ul { @apply list-disc ps-6; }
+  .prose-post ol { @apply list-decimal ps-6; }
+  .prose-post a { @apply underline; }
+  .prose-post blockquote { @apply border-s-4 border-copper ps-4 text-mute; }
+  .prose-post code { @apply rounded bg-mute/15 px-1 font-mono text-base; }
+  .prose-post pre { @apply overflow-x-auto rounded-lg bg-[#0c1a17] p-4 text-left text-sm leading-6 text-[#e4eeea]; direction: ltr; }
+  .prose-post pre code { @apply bg-transparent p-0 text-sm; }
+  .prose-post img { @apply max-w-full rounded-lg; }
+  .prose-post table { @apply block overflow-x-auto; }
+  .prose-post td, .prose-post th { @apply border border-mute/30 px-3 py-1; }
+}
