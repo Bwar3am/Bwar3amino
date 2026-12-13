@@ -1,69 +1,53 @@
-{% load static %}
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{% static 'css/content.css' %}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bwar3am</title>
-</head>
-<body>
-    <!-- <div class="heder">
-        <h1>Welcome to My Blog</h1>
-    </div> -->
-    
-    <div class="navbar">
-        <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-        <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a>
+{% extends "base.html" %}
+{% load blog_extras %}
+{% block title %}{{ info.title }} | Bwar3amino{% endblock %}
+{% block content %}
+<article class="card mx-auto max-w-3xl sm:p-10">
+  <a href="{% url 'home' %}" class="text-sm text-mute underline">All posts</a>
+  {% if user.is_staff %}<a href="{% url 'edit_post' info.pk %}" class="ml-4 text-sm underline">Edit</a>{% endif %}
+  <h1 class="mt-4 break-words text-3xl font-bold leading-tight sm:text-4xl" dir="auto">{{ info.title }}</h1>
+  {% if info.description %}<p class="mt-3 text-lg text-mute" dir="auto">{{ info.description }}</p>{% endif %}
+  <div class="my-6 flex items-center gap-3 border-y border-mute/20 py-3">
+    {% if info.author.userinfo.profile_image %}<img src="{{ info.author.userinfo.profile_image.url }}" alt="" class="size-10 rounded-full object-cover">{% endif %}
+    <div>
+      {% include "_meta.html" with post=info %}
+      <p class="text-sm text-mute">{{ info.view_count }} view{{ info.view_count|pluralize }}</p>
     </div>
-
-    
-    <!-- <div class="row">
-        <div class="side">
-            <a href="aboutme.html"><h2>About Me</h2></a>
-            <h5>Photo of me:</h5>
-            <div class="fakeimg" style="height:200px;">Image</div>
-            <p>Some text about me in culpa qui officia deserunt mollit anim..</p>
-            <h3>More Text</h3>
-            <p>Lorem ipsum dolor sit ame.</p>
-            <div class="fakeimg" style="height:60px;">Image</div><br>
-            <div class="fakeimg" style="height:60px;">Image</div><br>
-            <div class="fakeimg" style="height:60px;">Image</div>
-        </div> -->
-        
-        <div class="main">
-            
-            <h2 id="contenttitle">{{info.title}}</h2>
-            <h5 id="contentinfo" >released on {{info.date}}  at  {{ info.time_created}}</h5> 
-            
-            
-
-            {% comment %} <h5>written by {{content.username}}</h5> {% endcomment %}
-            <div class="contentiamge">
-                <img src="{{info.imageURL}}" alt="">
-            </div>
-            <p style="text-align: center;">{{info.description}}</p>
-            <p>{{info.body}}.</p>
-            
-            {% comment %} {% post_to_telegram "Check this out: {{info.title}} " object_or_url "Share on Telegram" %} {% endcomment %}
-            <!-- <br> -->
-            <!-- <h2>TITLE HEADING</h2>
-            <h5>Title description, Sep 2, 2017</h5>
-            <div class="fakeimg" style="height:200px;">Image</div>
-            <p>Some text..</p>
-            <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p> -->
-        </div>
+  </div>
+  {% if info.has_cover %}<img src="{{ info.imageURL }}" alt="" class="mb-8 max-h-[28rem] w-full rounded-lg object-cover">{% endif %}
+  <div class="prose-post break-words text-lg leading-8" dir="auto">{{ info.body|markdown }}</div>
+</article>
+<section class="card mx-auto mt-6 max-w-3xl space-y-4" id="comments">
+  <h2 class="text-xl font-bold">Comments</h2>
+  {% for comment in comments %}
+    <div class="border-b border-mute/20 pb-3">
+      <p class="font-semibold">{{ comment.name }} <span class="text-sm font-normal text-mute">{{ comment.created_on|date:"M j, Y" }}</span></p>
+      <p class="break-words" dir="auto">{{ comment.body|linebreaksbr }}</p>
     </div>
-    
-
-    <div class="comment">
-        
+  {% empty %}
+    <p class="text-mute">No comments yet.</p>
+  {% endfor %}
+  <form method="post" action="#comments" class="space-y-3">
+    {% csrf_token %}
+    <div class="text-sm text-copper">{{ form.errors }}</div>
+    {{ form.website }}
+    {% for field in form.visible_fields %}
+      <div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>
+    {% endfor %}
+    <button type="submit" class="btn">Send comment</button>
+  </form>
+</section>
+{% if more %}
+  <section class="mx-auto mt-10 max-w-3xl">
+    <h2 class="mb-4 text-xl font-bold">Keep reading</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      {% for post in more %}
+        <a href="{% url 'content' post.pk %}" class="post-card">
+          {% include "_cover.html" with shape="aspect-video" %}
+          <p class="break-words p-3 font-semibold" dir="auto">{{ post.title }}</p>
+        </a>
+      {% endfor %}
     </div>
-</body>
-</html>
+  </section>
+{% endif %}
+{% endblock %}

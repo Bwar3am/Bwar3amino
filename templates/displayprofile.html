@@ -1,96 +1,17 @@
-{% comment %} <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>display</title>
-</head>
-<body>
-    <div class="username">
-        <h4>Hi {{ user.username }}!</h4> <a id="profile"   href="{% url 'updateprofile' %}">Your Profile</a>
-    </div>
-    <br>
-    
-    <img src="{{user.userinfo.profile_image.url}}" alt="prof">
-
-
-    <p><a href="{% url 'password_change' %}">Password Change</a></p>
-<form action="{% url 'logout' %}" method="post">
-  {% csrf_token %}
-  <button type="submit">Log Out</button>
-</form>
-
-
-
-   
-</body>
-</html> {% endcomment %}
-
-
-<!DOCTYPE html>
-{% load static %}
-<html lang="en">
-<head>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{%static 'css/about.css'%}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
-</head>
-<body>
-
-    <div class="navbar">
-        <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-        <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a>
-    </div>
-    
-    <div class="header">
-        <img src="{{user.userinfo.profile_image.url}}" alt="profileimage">
-        <div class="text">
-            <h2>{{ user.username }}</h2>
-            <p>{{user.userinfo.job}}
-            </p>
-            
-        </div>
-    </div>
-
-    <div class="flex-container">
-        <div>
-            <h3>About</h3>
-            <p>{{user.userinfo.bio}}</p>
-            <br>
-            <p><button><a href="{% url 'updateprofile' %}">update yoor profile</a></button></p>
-            <br>
-            <p><button><a href="{% url 'change_password' %}">Password Change</a></button></p>
-            <br>
-            <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit">Log Out</button>
-            </form>
-            <br>
-            <p><button><a href="{% url 'home' %}">Back to Home!!</a></button></p>
-
-            {% comment %} <div>
-                <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-                <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-                <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-                <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-                <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-                <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a>
-            </div> {% endcomment %}
-        </div>
-                   
-    </div>
-
-
-
-   
-
- 
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto max-w-md space-y-3 text-center">
+  {% if user.userinfo.profile_image %}<img src="{{ user.userinfo.profile_image.url }}" alt="" class="mx-auto size-28 rounded-full border-2 border-copper object-cover">{% endif %}
+  <h1 class="text-2xl font-bold">{{ user.username }}</h1>
+  <p class="text-copper">{{ user.userinfo.job }}</p>
+  <p dir="auto">{{ user.userinfo.bio|default_if_none:"" }}</p>
+  <div class="grid gap-3 pt-2">
+    <a href="{% url 'updateprofile' %}" class="btn">Edit profile and picture</a>
+    <a href="{% url 'change_password' %}" class="btn-outline">Change password</a>
+    <form action="{% url 'logout' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger w-full">Log out</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

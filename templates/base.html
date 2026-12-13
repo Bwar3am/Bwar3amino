@@ -1,102 +1,41 @@
-{% load static %}
+{% load static %}<!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="{%static 'css/index1.css'%}">
-    <link rel="icon" type="image/x-icon" href="{%static 'icon3.jfif' %}">
-    <link rel="stylesheet" href= "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> 
-    <meta charset="UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bwar3amino</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bwar3amino{% endblock %}</title>
+  <link rel="icon" href="{% static 'pics/icon3.jfif' %}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
-<body>
-    {% comment %} <script>
-        function loadItems() {
-            $.ajax({
-                url: "{% url 'get_items' %}",
-                type: "GET",
-                success: function(response) {
-                    var itemsContainer = $('#items-container');
-                    itemsContainer.empty();
-                    response.items.forEach(function(item) {
-                        itemsContainer.append('<p>' + item.name + '</p>');
-                    });
-                }
-            });
-        }
-
-        // Load items every 10 seconds
-        setInterval(loadItems, 10000);
-
-        // Initial load
-        loadItems();
-    </script> {% endcomment %}
-
-    <div class="navbar2">
-        {% if user.is_authenticated %}
-
-        <img src="{{user.userinfo.profile_image.url}}" alt="profile"><h4>Hi {{ user.username }}!</h4> <a href="{% url 'displaying' %}"><h3>view your account</h3></a>
-       
-        
-        {% else %}
-        <button class="button"><a href="{% url 'signup' %}">Register</a></button>
-        <button class="button"><a href="{% url 'login' %}">Login</a></button>
-        {% endif %}
-
-
-    </div>
-   
-    <div class="heder">
-        <h2>welcome to Bwar3amino</h1>
-    </div>
-    
-    <div class="navbar">
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-        <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-        <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a>
-        {% comment %} <a href=" https://t.me/Bwar3am"><i class="fa fa-whatsapp"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-youtube"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-tiktok"></i></a> {% endcomment %}
-        
-
-
-    </div>
-
-
-
-    {% block content %}
-    
-    
-
-    
-    {% endblock content %}
-
-    <div class="pagination" id="page">
-        {% if page_obj.has_previous %}
-        <a href="?page=1">&laquo; first</a>
-        <a href="?page={{ page_obj.previous_page_number }}">previous</a>
-        {% endif %}
-        <span class="current">
-            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
-        </span>
-
-        {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}">next</a>
-            <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
-        {% endif %}
-    </div> 
-
-
-
-    <div class="footer">
-        {% comment %} <a href="https://www.instagram.com/barsam.h.aski?utm_source=qr&igsh=MXZ0NzA5a3V0dzdvZQ=="><i class="fa fa-instagram"></i></a>
-        <a href="https://x.com/AskiBarsam?t=YHmvBXJmdjPkg-HJ4dmlfQ&s=03"><i class="fa fa-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fa fa-linkedin"></i></a>
-        <a href="https://github.com/Bwar3am"><i class="fa fa-github"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-telegram"></i></a>
-        <a href=" https://t.me/Bwar3am"><i class="fa fa-pinterest"></i></a> {% endcomment %}
-        <h5>&copy2024 Bwar3am</h5>
-    </div> 
+<body class="flex min-h-screen flex-col bg-board font-sans leading-relaxed text-ink">
+  <header class="mx-auto w-full max-w-5xl px-4">
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 sm:gap-x-6 sm:py-4">
+      <a href="{% url 'home' %}" class="w-full font-mono text-xl text-mask sm:mr-auto sm:w-auto">Bwar3amino</a>
+      <a href="{% url 'about' %}" class="mr-auto py-2 sm:mr-0">About</a>
+      <form action="{% url 'home' %}" class="order-last w-full sm:order-none sm:w-44">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search posts" aria-label="Search posts">
+      </form>
+      {% if user.is_staff %}<a href="{% url 'write' %}" class="py-2">Write</a>{% endif %}
+      {% if user.is_authenticated %}
+        <a href="{% url 'displaying' %}" class="max-w-[12rem] truncate py-2">{{ user.username }}</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="py-2">Log in</a>
+        <a href="{% url 'signup' %}" class="btn">Sign up</a>
+      {% endif %}
+    </nav>
+    <div class="trace"></div>
+  </header>
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-5 sm:py-8">
+    {% for message in messages %}<p class="card mb-4 border-copper" role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+  <footer class="mx-auto flex w-full max-w-5xl flex-wrap gap-4 px-4 py-6 text-sm text-mute">
+    <span class="w-full md:mr-auto md:w-auto">© {% now "Y" %} Bwar3am</span>
+    <a href="https://github.com/Bwar3am">GitHub</a>
+    <a href="https://t.me/Bwar3am">Telegram</a>
+    <a href="https://www.linkedin.com/in/barsam-hassanzadeh-askii">LinkedIn</a>
+    <a href="https://x.com/AskiBarsam">X</a>
+    <a href="https://www.instagram.com/barsam.h.aski">Instagram</a>
+  </footer>
+</body>
+</html>
