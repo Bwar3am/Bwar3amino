@@ -55,7 +55,7 @@
             <h5>{{blogs.time_created}} {{blogs.date}}</h5>
             <h5>views: {{blogs.view_count}}</h5>
             <div class="gallery">
-                <img src="{{blogs.image}}" alt="the barsam">
+                <img src="{{blogs.imageURL}}" alt="the barsam">
             </div>
            
             <div class="bodyy">
@@ -66,13 +66,14 @@
 
         <div class="rightside">
 
+            {% if mvp %}
             <div class="mvp">
                 <h2>The most viewed posts</h2>
                 <br>
                 <a  id="indextitle"   href="{% url "content" mvp.pk %}"><h3>{{mvp.title}}</h3></a>
                 <h5>{{mvp.time_created}} {{mvp.date}}</h5>
                 <div class="gallery" id="rightcolumn">
-                    <img src="{{mvp.image}}" alt="the barsam">
+                    <img src="{{mvp.imageURL}}" alt="the barsam">
                 </div>
             </div>
             
@@ -82,10 +83,12 @@
                 <a  id="indextitle"   href="{% url "content" fvp.pk %}"><h3>{{fvp.title}}</h3></a>
                 <h5>{{fvp.time_created}} {{fvp.date}}</h5>
                 <div class="gallery" id="rightcolumn">
-                    <img src="{{fvp.image}}" alt="the barsam">
+                    <img src="{{fvp.imageURL}}" alt="the barsam">
                 </div>
             </div> 
             
+            
+            {% endif %}
             
             <div class="count">
                 <br>
@@ -97,7 +100,7 @@
 
                 
                 {% comment %} <div class="gallery">
-                    <img src="{{mvp.image}}" alt="the barsam">
+                    <img src="{{mvp.imageURL}}" alt="the barsam">
                 </div> {% endcomment %}
                 {% comment %} <div class="fakeimg" style="height:200px;">Image</div> {% endcomment %}
                 

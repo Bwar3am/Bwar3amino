@@ -1,26 +1,8 @@
-{% comment %} <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>siggnup</title>
-</head>
-<body>
-    
-    <h2>Sign up</h2>
-        <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Sign Up</button>
-</form>
-</body>
-</html>  {% endcomment %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Design by foolishdeveloper.com -->
-    <title>login</title>
+    <title>sign up</title>
  
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -76,7 +58,7 @@ body{
     bottom: -80px;
 }
 form{
-    height: 520px;
+    min-height: 520px;
     width: 400px;
     background-color: rgba(255,255,255,0.13);
     position: absolute;
@@ -167,7 +149,8 @@ button{
     <form method="post">
         {% csrf_token %}
         {% load widget_tweaks %}
-        <h3>Signin Here</h3>
+        <h3>Sign up</h3>
+        {{ form.errors }}
 
         <label for="username"></label>
         {% comment %} <li> Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</li> {% endcomment %}
@@ -183,7 +166,7 @@ button{
         <li>Your password can’t be entirely numeric.</li> {% endcomment %}
         {% render_field form.password2 placeholder=form.password2.label class+="form-control"  %}
 
-        <button type="submit">sign In</button>
+        <button type="submit">Sign up</button>
         <div class="social">
           <div class="go"><i class="fab fa-google"></i>  Google</div>
           <div class="fb"><i class="fab fa-facebook"></i>  Facebook</div>

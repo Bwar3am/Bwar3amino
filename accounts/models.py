@@ -20,18 +20,4 @@ class userinfo(models.Model):
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
     if created:
-        userinfo.objects.create(user=instance)
-
-@receiver(post_save, sender=User)
-def save_user_profile(sender, instance, **kwargs):
-    instance.userinfo.save()
-
-
-
-    
-
-
-
-    
-    
-
+        userinfo.objects.get_or_create(user=instance)

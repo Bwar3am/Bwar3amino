@@ -141,15 +141,17 @@ button{
     </div>
     <form method="post">
         {% csrf_token %}
-       
+        {% load widget_tweaks %}
         <h3>Login Here</h3>
+        {{ form.non_field_errors }}
 
-        <label for="username"></label>
-        {% comment %} {% render_field form.username placeholder=form.username.label class+="form-control"  %} {% endcomment %}
+        <label for="{{ form.username.id_for_label }}"></label>
+        {% render_field form.username placeholder=form.username.label %}
 
-        <label for="password"></label>
-        {% comment %} {% render_field form.password placeholder=form.password.label class+="form-control"  %} {% endcomment %}
+        <label for="{{ form.password.id_for_label }}"></label>
+        {% render_field form.password placeholder=form.password.label %}
 
+        <input type="hidden" name="next" value="{{ next }}">
         <button type="submit">Log In</button>
         <div class="social">
           <div class="go"><i class="fab fa-google"></i>  Google</div>

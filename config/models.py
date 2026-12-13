@@ -2,7 +2,6 @@ from django.db import models
 from django.contrib.auth.models import User
 from datetime import datetime
 
-# Create your models here.
 class author(models.Model):
     name = models.ForeignKey(User,on_delete=models.CASCADE,null=False )
     username = models.CharField(max_length=60,null=False)
@@ -17,7 +16,7 @@ class author(models.Model):
     @property
     def imageURL(self):
             try:
-                url = self.image.url
+                url = self.profile.url
             except:
                 url = ''
             return url
@@ -37,8 +36,11 @@ class blog(models.Model):
     image = models.ImageField(upload_to='pics/' , default="pics/placeholder.png" , null=True)
     date = models.DateField(null=False , default=datetime.now)
 
+    class Meta:
+        ordering = ['-date', '-time_created']
+
     def __str__(self):
-        return  self.title
+        return self.title or f'post {self.pk}'
 
     @property
     def imageURL(self):
